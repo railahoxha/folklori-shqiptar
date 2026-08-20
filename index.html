@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sq" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folklori Shqiptar — Kultura, Traditat &amp; Bukuritë e Shqipërisë</title>
+<meta name="description" content="Zbulo kulturën, traditat, gatimet, veshjet, vallet dhe destinacionet turistike të Shqipërisë përmes një harte interaktive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ HEADER / NAVBAR ============ -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar" aria-label="Navigim kryesor">
+    <a href="#home" class="brand" data-scroll>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="eagle-mark">
+          <path d="M50 8 C46 20 30 22 18 30 C28 30 36 34 40 40 C30 42 20 50 14 62 C24 58 34 58 40 62 C36 70 36 80 40 90 C44 80 48 76 50 76 C52 76 56 80 60 90 C64 80 64 70 60 62 C66 58 76 58 86 62 C80 50 70 42 60 40 C64 34 72 30 82 30 C70 22 54 20 50 8 Z"/>
+        </svg>
+      </span>
+      <span class="brand-name" data-i18n="brandName">Folklori Shqiptar</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-scroll data-i18n="navHome">Home</a></li>
+      <li><a href="#harta" data-scroll data-i18n="navMap">Harta</a></li>
+      <li><a href="#kultura" data-scroll data-i18n="navCulture">Kultura</a></li>
+      <li><a href="#destinacione" data-scroll data-i18n="navDest">Destinacione</a></li>
+      <li><a href="#restorante" data-scroll data-i18n="navRest">Restorante</a></li>
+      <li><a href="#rreth" data-scroll data-i18n="navAbout">Rreth Nesh</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Kërko" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.4" y2="16.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Ndrysho temën">
+        <svg id="themeIconSun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22.5" y2="12"/><line x1="4.4" y1="4.4" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.6" y2="19.6"/><line x1="4.4" y1="19.6" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.6" y2="4.4"/></g></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="lang-switch" id="langSwitch" aria-label="Ndrysho gjuhën">
+        <span class="lang-opt is-active" data-lang="sq">SQ</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Hap menunë" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.4" y2="16.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Kërko qytete, gatime, veshje, valle, vende…" autocomplete="off">
+      <button id="searchClose" aria-label="Mbyll kërkimin">&times;</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg" style="background-image:url('images/hero/hero-shqiperi.jpg')"></div>
+  <div class="hero-pattern" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="heroEyebrow">Trashëgimi &amp; Traditë</p>
+    <h1 class="hero-title" data-i18n="heroTitle">Folklori Shqiptar</h1>
+    <p class="hero-sub" data-i18n="heroSub">Zbulo kulturën, traditat, shijet dhe bukuritë e Shqipërisë.</p>
+    <a href="#harta" class="btn btn-primary" data-scroll data-i18n="heroBtn">Eksploro Shqipërinë</a>
+  </div>
+  <div class="hero-scroll-hint" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- ============ HARTA INTERAKTIVE ============ -->
+<section class="section map-section" id="harta">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="mapEyebrow">Udhëtim vizual</p>
+    <h2 data-i18n="mapTitle">Harta Interaktive e Shqipërisë</h2>
+    <p class="section-sub" data-i18n="mapSub">Kliko mbi një qark për të zbuluar gatimet, veshjet, vallet dhe vendet e tij.</p>
+  </div>
+
+  <div class="map-wrap">
+    <div class="map-svg-holder" id="mapHolder">
+      <!-- SVG injected by script.js -->
+    </div>
+    <div class="map-legend" id="mapLegend">
+      <p class="map-hint" data-i18n="mapHint">Zonat ndriçohen kur i kalon miun sipër. Kliko për detaje.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODAL: REGION DETAILS ============ -->
+<div class="modal-overlay" id="regionModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalRegionName">
+    <button class="modal-close" id="modalClose" aria-label="Mbyll">&times;</button>
+    <div class="modal-header">
+      <h3 id="modalRegionName">—</h3>
+      <p id="modalRegionDesc" class="modal-desc">—</p>
+      <p class="modal-location" id="modalRegionLoc">—</p>
+    </div>
+    <div class="modal-tabs" id="modalTabs" role="tablist"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ KULTURA (Gatime / Veshje / Valle) ============ -->
+<section class="section" id="kultura">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="cultureEyebrow">Shpirti i vendit</p>
+    <h2 data-i18n="cultureTitle">Kultura &amp; Traditat</h2>
+    <p class="section-sub" data-i18n="cultureSub">Gatimet, veshjet dhe vallet që kalojnë brez pas brezi.</p>
+  </div>
+
+  <div class="subtabs" id="cultureSubtabs">
+    <button class="subtab is-active" data-target="gatimeGrid" data-i18n="tabFood">Gatime</button>
+    <button class="subtab" data-target="veshjeGrid" data-i18n="tabClothes">Veshje</button>
+    <button class="subtab" data-target="valleGrid" data-i18n="tabDance">Valle</button>
+  </div>
+
+  <div class="grid cards-grid" id="gatimeGrid"></div>
+  <div class="grid cards-grid" id="veshjeGrid" style="display:none"></div>
+  <div class="grid cards-grid" id="valleGrid" style="display:none"></div>
+</section>
+
+<!-- ============ DESTINACIONE ============ -->
+<section class="section alt-bg" id="destinacione">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="destEyebrow">Vende për t'u zbuluar</p>
+    <h2 data-i18n="destTitle">Destinacione Turistike</h2>
+    <p class="section-sub" data-i18n="destSub">Nga kalatë e lashta te lumenjtë smerald dhe fshatrat alpinë.</p>
+  </div>
+  <div class="grid dest-grid" id="destGrid"></div>
+</section>
+
+<!-- ============ RESTORANTE ============ -->
+<section class="section" id="restorante">
+  <div class="section-head">
+    <p class="eyebrow" data-i18n="restEyebrow">Shijo Shqipërinë</p>
+    <h2 data-i18n="restTitle">Restorante &amp; Lokale</h2>
+    <p class="section-sub" data-i18n="restSub">Të dhëna demonstruese — jo informacion real i verifikuar.</p>
+  </div>
+  <div class="grid rest-grid" id="restGrid"></div>
+</section>
+
+<!-- ============ RRETH NESH ============ -->
+<section class="section about-section" id="rreth">
+  <div class="about-inner">
+    <p class="eyebrow" data-i18n="aboutEyebrow">Rreth projektit</p>
+    <h2 data-i18n="aboutTitle">Rreth Nesh</h2>
+    <p class="about-text" data-i18n="aboutText">Folklori Shqiptar është një projekt kulturor dixhital që synon të ruajë dhe të prezantojë pasurinë e trashëgimisë shqiptare — nga gatimet dhe veshjet tradicionale, te vallet dhe destinacionet turistike — për brezat e sotëm dhe të ardhshëm.</p>
+    <div class="about-stats">
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label" data-i18n="statRegions">Qarqe</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label" data-i18n="statFood">Gatime tradicionale</span></div>
+      <div class="stat"><span class="stat-num">9</span><span class="stat-label" data-i18n="statDest">Destinacione</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="eagle-mark"><path d="M50 8 C46 20 30 22 18 30 C28 30 36 34 40 40 C30 42 20 50 14 62 C24 58 34 58 40 62 C36 70 36 80 40 90 C44 80 48 76 50 76 C52 76 56 80 60 90 C64 80 64 70 60 62 C66 58 76 58 86 62 C80 50 70 42 60 40 C64 34 72 30 82 30 C70 22 54 20 50 8 Z"/></svg>
+      </span>
+      <span data-i18n="brandName">Folklori Shqiptar</span>
+    </div>
+    <p class="footer-note" data-i18n="footerNote">Projekt demonstrues — të dhënat e restoranteve dhe disa detaje janë shembuj ilustrues, jo informacion i verifikuar.</p>
+    <p class="footer-copy">&copy; <span id="year"></span> Folklori Shqiptar</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
